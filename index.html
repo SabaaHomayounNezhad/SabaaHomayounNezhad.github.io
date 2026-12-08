@@ -3,33 +3,261 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SeyedeSaba Homayounnezhad | Molecular Biology</title>
-    <meta name="description" content="Academic profile of SeyedeSaba Homayounnezhad, a Molecular Biology master's student interested in protein function, structural biology, and biotechnology." />
+    <title>SeyedeSaba Homayounnezhad – Molecular Biology</title>
+    <meta name="description" content="Academic website of SeyedeSaba Homayounnezhad – Molecular Biology and Biotechnology." />
     <meta name="author" content="SeyedeSaba Homayounnezhad" />
 
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="SeyedeSaba Homayounnezhad | Molecular Biology" />
-    <meta property="og:description" content="Molecular Biology master's student focused on protein function, structural biology, and biotechnology." />
+    <meta property="og:title" content="SeyedeSaba Homayounnezhad – Molecular Biology" />
+    <meta property="og:description" content="Molecular Biology MSc student focused on protein structure, protein expression and purification, and biotechnology for global health." />
     <meta property="og:image" content="assets/img/saba.jpg" />
+    <meta property="og:url" content="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/jpeg" href="assets/img/saba.jpg" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.ico" />
+
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
-    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Icons -->
     <script defer src="https://use.fontawesome.com/releases/v6.5.0/js/all.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    <script defer src="scripts.js"></script>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <style>
+      :root{
+        --bg: #0b0d13;
+        --bg-2: #0d1220;
+        --fg: #f7f9ff;
+        --muted: #d2d7ea; /* brighter for dark mode */
+        --primary: #74c0fc;
+        --accent: #ffd43b;
+        --link: #b4c2ff;
+        --chip: #1b2336;
+        --card: #0f1421;
+        --shadow: 0 12px 34px rgba(0,0,0,.28);
+        --border: rgba(255,255,255,.12);
+        /* vibrant helpers */
+        --grad-2: linear-gradient(135deg,#a78bfa,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185);
+        --aurora-1: radial-gradient(40vmax 30vmax at 10% 10%, rgba(96,165,250,.20), transparent 60%);
+        --aurora-2: radial-gradient(50vmax 40vmax at 90% 15%, rgba(34,211,238,.18), transparent 65%);
+        --aurora-3: radial-gradient(30vmax 30vmax at 40% 80%, rgba(251,113,133,.16), transparent 70%);
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --bg: #f6f8fc;
+          --bg-2: #ffffff;
+          --fg: #0b1220;
+          --muted: #525f78;
+          --primary: #1c7ed6;
+          --accent: #f59f00;
+          --link: #364fc7;
+          --chip: #eef2ff;
+          --card: #ffffff;
+          --border: rgba(0,0,0,.12);
+        }
+      }
+
+      /* Background gentle drift (no rotation transforms) */
+      @keyframes floatBg {
+        0% {background-position: 0% 0%, 100% 0%, 0 0}
+        50% {background-position: 100% 50%, 0% 50%, 0 0}
+        100% {background-position: 0% 0%, 100% 0%, 0 0}
+      }
+
+      /* Color-only cycling via hue rotation */
+      @keyframes hueCycle {
+        0% { filter: hue-rotate(0deg) }
+        100% { filter: hue-rotate(360deg) }
+      }
+
+      /* Subtle vertical wave (no rotation) */
+      @keyframes auroraShift {
+        0%{ transform: translate3d(0,0,0) scale(1) }
+        50%{ transform: translate3d(0,-1%,0) scale(1.02) }
+        100%{ transform: translate3d(0,0,0) scale(1) }
+      }
+
+      html{scroll-behavior:smooth}
+      body{
+        background:
+          var(--aurora-1),
+          var(--aurora-2),
+          var(--aurora-3),
+          radial-gradient(70vmax 70vmax at -10% -20%, #1a2240 0%, transparent 60%),
+          radial-gradient(60vmax 60vmax at 120% -10%, #0f2744 0%, transparent 55%),
+          linear-gradient(120deg,var(--bg),var(--bg-2));
+        background-size: 100% 100%, 100% 100%, 100% 100%, 120% 120%, 120% 120%, auto;
+        animation: floatBg 18s ease-in-out infinite;
+        color:var(--fg);
+        font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+        line-height:1.65;
+        position: relative;
+        overflow-x: hidden;
+      }
+      /* animated aurora layers: color cycle only */
+      body::before, body::after{
+        content:""; position:fixed; inset:-10vmax; pointer-events:none; z-index:-2;
+        background: var(--grad-2);
+        opacity:.08; mix-blend-mode: screen; filter: blur(40px) saturate(120%);
+        animation: auroraShift 24s ease-in-out infinite, hueCycle 28s linear infinite;
+      }
+      body::after{ animation-duration: 32s, 36s; animation-direction: normal, reverse; opacity:.07; }
+
+      /* === Responsive 2D Canvas Animation (behind content) === */
+      #fx-canvas{
+        position: fixed; inset: 0; z-index: -3;
+        width: 100vw; height: 100vh;
+        pointer-events: none; /* never block clicks */
+        filter: saturate(1.2) contrast(1.05);
+      }
+
+      *, *::before, *::after{box-sizing:border-box}
+      a{color:var(--link)}
+      a:hover{opacity:.9}
+
+      /* Contrast fixes */
+      .muted{color:var(--muted)!important}
+      .card p, .card li, .card .text{color:var(--fg)!important}
+      .list-group-item{background:var(--card); color:var(--fg)}
+
+      /* Layout */
+      .sideNav{position:fixed; inset:0 auto 0 0; width:270px; background:var(--card); border-right:1px solid var(--border); z-index:1030; box-shadow:var(--shadow)}
+      .brand{padding:1.25rem; position: relative;}
+      /* Colored aura ring behind avatar (fixed ring, colors rotate) */
+      .brand::before{
+        content:""; position:absolute; left:50%; top:56px; width:160px; height:160px; transform:translateX(-50%);
+        background: conic-gradient(from 0deg, #60a5fa, #22d3ee, #34d399, #fbbf24, #fb7185, #a78bfa, #60a5fa);
+        border-radius:50%; filter: blur(16px) saturate(120%); opacity:.28; 
+        animation: hueCycle 16s linear infinite;
+      }
+
+      .brand img{width:128px; height:128px; object-fit:cover; border-radius:50%; box-shadow:0 10px 20px rgba(0,0,0,.35); position: relative; z-index:1}
+      .brand h1{font-family:"DM Serif Display",serif; font-weight:800; font-size:1.8rem; margin:1rem 0 .25rem; line-height:1.1}
+      /* Gradient name highlight (color cycle only) */
+      .brand h1 span{ 
+        background:linear-gradient(90deg,#a78bfa,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185,#a78bfa); 
+        background-size:200% 100%;
+        -webkit-background-clip:text; background-clip:text; color:transparent; 
+        animation: hueCycle 14s linear infinite;
+      }
+
+      .brand .subtitle{color:var(--muted)}
+      .nav-link{color:var(--muted); position:relative; transition:color .25s ease}
+      .nav-link::after{content:""; position:absolute; left:0; right:100%; bottom:-4px; height:2px; background:linear-gradient(90deg,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185); transition: right .35s ease}
+      .nav-link:hover, .nav-link.active{color:var(--fg)}
+      .nav-link:hover::after, .nav-link.active::after{ right:0 }
+
+      main{margin-left:270px}
+      section{padding:4.5rem 1.5rem;}
+      .section-title{font-weight:800; letter-spacing:.3px; margin-bottom:1.25rem; position:relative; display:inline-block}
+      .section-title:after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:3px; background:linear-gradient(90deg,var(--primary),transparent 70%)}
+
+      /* Gradient border cards: fixed border, color cycles */
+      .card{background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); border-radius:.85rem; position:relative}
+      .card::before{
+        content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; 
+        background: conic-gradient(from 0deg, #60a5fa, #22d3ee, #34d399, #fbbf24, #fb7185, #a78bfa, #60a5fa);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude; 
+        filter: saturate(120%);
+        animation: hueCycle 18s linear infinite;
+        pointer-events: none;
+      }
+
+      .chip{display:inline-block; padding:.5rem .85rem; border-radius:999px; background:var(--chip); color:var(--fg); margin:.35rem .4rem .35rem 0; font-size:.9rem; border:1px solid var(--border); position:relative; overflow:hidden}
+      .chip::after{content:""; position:absolute; inset:0; background: linear-gradient(120deg, transparent, rgba(255,255,255,.18), transparent);
+        transform: translateX(-120%); transition: transform .6s ease; pointer-events:none}
+      .chip:hover::after{ transform: translateX(120%); }
+      .chip:hover{ box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+      .kbd{background:var(--chip); padding:.2rem .45rem; border-radius:.35rem; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+      .timeline{border-left:2px solid var(--border); padding-left:1rem}
+      .timeline .dot{width:10px;height:10px;border-radius:50%;background:var(--accent); display:inline-block; margin-left:-16px; position:relative; top:-1px}
+      .timeline strong {color: var(--fg) !important;font-weight: 600;}
+      .timeline {color: var(--fg) !important;}
+      .timeline .muted {color: var(--muted) !important;}
+      .timeline .dot {background: var(--accent);box-shadow: 0 0 6px var(--accent);}      
+      .timeline div {border-left: none;padding-left: 0.25rem;}
+
+      .social a{display:inline-flex; align-items:center; justify-content:center; width:40px;height:40px;border-radius:999px; background:var(--chip); margin-right:.5rem; color:var(--fg); transition: transform .25s ease, box-shadow .25s ease, background .25s ease}
+      .social a:hover{ transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 22px rgba(0,0,0,.35); background: linear-gradient(135deg, rgba(96,165,250,.25), rgba(251,113,133,.25)); }
+
+      .btn-primary{--bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary); --bs-btn-hover-bg:#4dabf7; --bs-btn-hover-border-color:#4dabf7; color:#06121f; position:relative; overflow:hidden}
+      .btn-primary::after{ content:""; position:absolute; inset:0; background: linear-gradient(120deg, transparent, rgba(255,255,255,.25), transparent); transform: translateX(-120%); transition: transform .6s ease; }
+      .btn-primary:hover::after{ transform: translateX(120%); }
+
+      .btn-outline-light{--bs-btn-color: var(--fg); --bs-btn-border-color: var(--border)}
+      .badge{border:1px solid var(--border)}
+      .badge.text-bg-secondary{background:rgba(255,255,255,.1)!important; color:var(--fg)!important}
+
+      .grid{display:grid; gap:1rem}
+      @media(min-width: 768px){
+        section{padding:5rem 3rem}
+        .gridCols-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+        .gridCols-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+      }
+
+      /* Skip link */
+      .skip-link{position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden}
+      .skip-link:focus{left:1rem; top:1rem; width:auto; height:auto; padding:.5rem .75rem; background:var(--accent); color:#000; border-radius:.5rem; z-index:2000}
+
+      /* Footer */
+      footer{padding:2rem 1.5rem; border-top:1px solid var(--border)}
+
+      /* Reveal animations */
+      .reveal{opacity:0; transform:translateY(22px) scale(.98); filter:blur(3px); transition:opacity .7s ease, transform .7s ease, filter .7s ease}
+      .reveal.in{opacity:1; transform:none; filter:none}
+      .reveal[data-delay="1"]{transition-delay:.1s}
+      .reveal[data-delay="2"]{transition-delay:.2s}
+      .reveal[data-delay="3"]{transition-delay:.3s}
+      .hover-rise{transition:transform .28s ease, box-shadow .28s ease}
+      .hover-rise:hover{transform:translateY(-6px) scale(1.01); box-shadow:0 18px 44px rgba(0,0,0,.38)}
+      .glow-border{position:relative}
+      .glow-border:before{content:""; position:absolute; inset:-1px; background:linear-gradient(120deg, rgba(116,192,252,.6), rgba(165,180,252,.5), transparent 70%); filter:blur(8px); z-index:-1; border-radius:.85rem; pointer-events:none}
+
+      /* Scroll progress bar */
+      #progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--primary),var(--accent)); z-index:2000}
+
+      /* Scrollspy target padding fix */
+      [data-bs-spy="scroll"] .scroll-mt{scroll-margin-top: 80px}
+
+      /* Mobile header */
+      .offcanvas, .offcanvas *{color:var(--fg)}
+      .offcanvas{background:var(--card)}
+
+      /* Headings contrast on dark cards */
+      .card h1, .card h2, .card h3, .card h4, .card h5, .card h6,
+      h1.card-title, h2.card-title, h3.card-title, h4.card-title, h5.card-title, h6.card-title,
+      .h1, .h2, .h3, .h4, .h5, .h6 {
+        color: var(--fg) !important;
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{ animation: none !important; transition: none !important }
+        #fx-canvas{ display:none; }
+      }
+
+      /* --- FIX: Prevent animated layers from blocking clicks --- */
+      body::before, body::after, .sideNav::before, .sideNav::after, .card::before, .card::after, .chip::before, .chip::after,
+      .glow-border::before, .animated-overlay, .bg-aurora, .gradient-layer, *[data-decorative="true"] {pointer-events: none !important;}
+    </style>
 
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "SeyedeSaba Homayounnezhad",
-      "jobTitle": "Molecular Biology Master's Student",
-      "email": "mailto:sabaa.homayounnezhad@vub.be",
-      "image": "assets/img/saba.jpg",
-      "sameAs": [
+      "@context":"https://schema.org",
+      "@type":"Person",
+      "name":"SeyedeSaba Homayounnezhad",
+      "jobTitle":"Molecular Biology MSc Student",
+      "affiliation":{"@type":"Organization","name":"VUB, KU Leuven and University of Antwerp"},
+      "email":"mailto:sabaa.homayounnezhad@vub.be",
+      "image":"assets/img/saba.jpg",
+      "url":"https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/",
+      "sameAs":[
         "https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/"
       ]
     }
@@ -40,40 +268,41 @@
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#about">Skip to content</a>
 
+    <!-- Sidebar -->
     <aside class="sideNav d-none d-md-flex flex-column" aria-label="Primary">
       <div class="brand text-center reveal">
         <img src="assets/img/saba.jpg" alt="Portrait of SeyedeSaba Homayounnezhad" loading="lazy" />
-        <h1 class="mb-0">SeyedeSaba <span>Homayounnezhad</span></h1>
-        <div class="subtitle small">Molecular Biology • Biotechnology</div>
+        <h1 class="mb-0">Saba <span>Homayounnezhad</span></h1>
+        <div class="subtitle small">Molecular Biology • Biotechnology • Protein Science</div>
         <div class="social mt-3">
-          <a class="text-decoration-none" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-          <a class="text-decoration-none" href="mailto:sabaa.homayounnezhad@vub.be" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+          <a class="text-decoration-none" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span class="visually-hidden">LinkedIn</span></a>
+          <a class="text-decoration-none" href="mailto:sabaa.homayounnezhad@vub.be"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="visually-hidden">Email</span></a>
         </div>
         <div class="mt-3">
-          <a class="btn btn-sm btn-primary me-2" href="#contact"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>Contact</a>
-          <a class="btn btn-sm btn-outline-light" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-sm btn-primary me-2" href="#contact"><i class="fa-solid fa-file-signature me-2"></i>Contact</a>
+          <a class="btn btn-sm btn-outline-light" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <nav id="nav" class="nav flex-column px-3 pb-4 overflow-auto">
         <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#research">Research Focus</a>
+        <a class="nav-link" href="#research">Research</a>
         <a class="nav-link" href="#education">Education</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#skills">Technical Skills</a>
-        <a class="nav-link" href="#courses">Courses & Training</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#certificates">Courses</a>
         <a class="nav-link" href="#leadership">Leadership & Writing</a>
         <a class="nav-link" href="#languages">Languages</a>
-        <a class="nav-link" href="#contact">Contact</a>
       </nav>
     </aside>
 
+    <!-- Top bar (mobile) -->
     <header class="d-md-none sticky-top border-bottom" style="background:var(--card)">
       <div class="container-fluid py-2 d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
-          <img src="assets/img/saba.jpg" alt="SeyedeSaba Homayounnezhad" width="36" height="36" class="rounded-circle" style="object-fit:cover" />
+          <img src="assets/img/saba.jpg" alt="Saba avatar" width="36" height="36" class="rounded-circle" />
           <strong>SeyedeSaba Homayounnezhad</strong>
         </div>
-        <button class="btn btn-sm btn-primary" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <button class="btn btn-sm btn-primary" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
       </div>
       <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
         <div class="offcanvas-header">
@@ -83,53 +312,58 @@
         <div class="offcanvas-body">
           <div class="list-group">
             <a class="list-group-item list-group-item-action" href="#about" data-bs-dismiss="offcanvas">About</a>
-            <a class="list-group-item list-group-item-action" href="#research" data-bs-dismiss="offcanvas">Research Focus</a>
+            <a class="list-group-item list-group-item-action" href="#research" data-bs-dismiss="offcanvas">Research</a>
             <a class="list-group-item list-group-item-action" href="#education" data-bs-dismiss="offcanvas">Education</a>
             <a class="list-group-item list-group-item-action" href="#experience" data-bs-dismiss="offcanvas">Experience</a>
-            <a class="list-group-item list-group-item-action" href="#skills" data-bs-dismiss="offcanvas">Technical Skills</a>
-            <a class="list-group-item list-group-item-action" href="#courses" data-bs-dismiss="offcanvas">Courses & Training</a>
+            <a class="list-group-item list-group-item-action" href="#skills" data-bs-dismiss="offcanvas">Skills</a>
+            <a class="list-group-item list-group-item-action" href="#certificates" data-bs-dismiss="offcanvas">Courses</a>
             <a class="list-group-item list-group-item-action" href="#leadership" data-bs-dismiss="offcanvas">Leadership & Writing</a>
             <a class="list-group-item list-group-item-action" href="#languages" data-bs-dismiss="offcanvas">Languages</a>
-            <a class="list-group-item list-group-item-action" href="#contact" data-bs-dismiss="offcanvas">Contact</a>
           </div>
         </div>
       </div>
     </header>
 
     <main id="content">
+      <!-- About -->
+<!-- About -->
       <section id="about" class="scroll-mt reveal">
         <div class="container-fluid">
           <div class="row g-4 align-items-start">
             <div class="col-lg-10 col-12">
               <h2 class="section-title">About</h2>
-              <p class="lead">I'm SeyedeSaba Homayounnezhad, a Master's student in Molecular Biology in the interuniversity programme offered by <strong>Vrije Universiteit Brussel (VUB)</strong>, <strong>KU Leuven</strong>, and the <strong>University of Antwerp</strong>. My academic interests centre on the molecular and structural aspects of biology, particularly understanding protein function in disease mechanisms and signalling pathways.</p>
-              <p class="muted">My current research focuses on the expression and purification of a membrane protein to investigate the mechanism and regulation of an apoptotic scramblase. I am interested in how discoveries about protein function can inform protein engineering. My experience also includes computational analysis of protein sequences and structures, biophysical characterisation, and clinical laboratory work.</p>
+              <p class="lead">I'm SeyedeSaba Homayounnezhad, a Master's student in <strong>Molecular Biology</strong> in the interuniversity programme offered by <strong>Vrije Universiteit Brussel (VUB), KU Leuven, and the University of Antwerp</strong>. I am interested in the molecular and structural aspects of biology, particularly understanding protein function in disease mechanisms and signalling pathways.</p>
+              <p class="muted">My current research focuses on the discovery and characterisation of proteins, and on how these findings can inform protein engineering. My practical experience includes protein purification, gene and protein expression in mammalian and bacterial cells, and analytical methods such as Western blotting, SDS-PAGE, and HPLC. I also work with PyMOL, ChimeraX, and bioinformatics tools, and have previous experience in a clinical laboratory.</p>
               <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-                <a class="btn btn-primary hover-rise" href="mailto:sabaa.homayounnezhad@vub.be"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>Email</a>
-                <a class="btn btn-outline-light hover-rise" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in me-2" aria-hidden="true"></i>LinkedIn</a>
+                <a class="btn btn-primary hover-rise" href="mailto:sabaa.homayounnezhad@vub.be"><i class="fa-solid fa-envelope me-2"></i>Contact</a>
+                <a class="btn btn-outline-light hover-rise" href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+                <span class="muted ms-auto"><i class="fa-solid fa-graduation-cap"></i> Molecular Biology MSc student</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Research interests -->
+<!-- Research interests -->
       <section id="research" class="scroll-mt reveal">
         <div class="container-fluid">
-          <h2 class="section-title">Research Focus</h2>
+          <h2 class="section-title">Research Interests</h2>
           <div class="grid gridCols-3">
             <span class="chip glow-border">Molecular Biology</span>
             <span class="chip glow-border">Structural Biology</span>
             <span class="chip glow-border">Protein Function</span>
-            <span class="chip glow-border">Disease Mechanisms</span>
-            <span class="chip glow-border">Signalling Pathways</span>
-            <span class="chip glow-border">Apoptotic Scramblases</span>
-            <span class="chip glow-border">Protein Discovery</span>
             <span class="chip glow-border">Protein Engineering</span>
+            <span class="chip glow-border">Apoptosis</span>
+            <span class="chip glow-border">Signalling Pathways</span>
+            <span class="chip glow-border">Biotechnology for Global Health</span>
             <span class="chip glow-border">Bioinformatics</span>
           </div>
         </div>
       </section>
 
+      <!-- Education -->
+<!-- Education -->
       <section id="education" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Education</h2>
@@ -138,11 +372,12 @@
               <div class="card p-4 hover-rise">
                 <div class="d-flex justify-content-between flex-wrap gap-2">
                   <div>
-                    <h3 class="h5 mb-1">Master of Science in Molecular Biology</h3>
-                    <p class="mb-2 muted">Profile: Biotechnology for Global Health · Interuniversity programme: VUB, KU Leuven, and University of Antwerp</p>
+                    <h3 class="h5 mb-1">Interuniversity Programme — Master of Science in Molecular Biology</h3>
+                    <p class="mb-2 muted">Profile: Biotechnology for Global Health · Vrije Universiteit Brussel (VUB), KU Leuven, University of Antwerp</p>
                     <ul class="mb-0">
-                      <li>Academic standing: <strong>Cum Laude (current student)</strong></li>
-                      <li>Thesis: <em>“Unravelling the mechanism and regulation of an apoptotic scramblase”</em></li>
+                      <li>2024–2027 (expected)</li>
+                      <li>Current standing: <strong>Cum Laude</strong> (as stated in CV)</li>
+                      <li>Thesis: <em>Unravelling the mechanism and regulation of an apoptotic scramblase</em></li>
                       <li>Promoter: Prof. Dr. Janine Brunner</li>
                     </ul>
                   </div>
@@ -154,11 +389,11 @@
               <div class="card p-4 hover-rise">
                 <div class="d-flex justify-content-between flex-wrap gap-2">
                   <div>
-                    <h3 class="h5 mb-1">Bachelor of Science in Biotechnology</h3>
-                    <p class="mb-2 muted">Department of Biological Sciences · Alzahra University, Tehran, Iran</p>
+                    <h3 class="h5 mb-1">Alzahra University — Bachelor of Science in Biotechnology</h3>
+                    <p class="mb-2 muted">Department of Biological Sciences · Tehran, Iran</p>
                     <ul class="mb-0">
                       <li>Total GPA: <strong>17.88/20</strong></li>
-                      <li>Thesis: <em>“Early Diagnosis of Cancer by Biomarkers”</em></li>
+                      <li>Thesis: <em>Early Diagnosis of Cancer by Biomarkers</em></li>
                     </ul>
                   </div>
                   <div class="text-end muted">2019 – 2023</div>
@@ -169,200 +404,121 @@
         </div>
       </section>
 
+      <!-- Publications -->
+<!-- Experience -->
+<!-- Experience -->
       <section id="experience" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Experience</h2>
           <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <div>
-                    <h3 class="h5 mb-1">Master's Thesis Student</h3>
-                    <p class="mb-2 muted">VIB–VUB Center for Structural Biology</p>
-                    <p class="mb-0">Research project focused on the expression and purification of a membrane protein to investigate the mechanism and regulation of an apoptotic scramblase.</p>
-                  </div>
-                  <div class="text-end muted">2026 – 2027</div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <div>
-                    <h3 class="h5 mb-1">Research Intern</h3>
-                    <p class="mb-2 muted">Bio2Byte</p>
-                    <p class="mb-0">Performed computational analysis at sequence and structural levels, and biophysical characterisation of protein structures for bioengineering applications using <span class="kbd">PyMOL</span> and <span class="kbd">ChimeraX</span>.</p>
-                  </div>
-                  <div class="text-end muted">2024</div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <div>
-                    <h3 class="h5 mb-1">Laboratory Intern</h3>
-                    <p class="mb-2 muted">Clinical Biochemistry, Urine Analysis, Parasitology & Toxicology Laboratory · Imam Khomeini Hospital</p>
-                    <ul class="mb-0">
-                      <li>Operated Auto Analyzer and Easy Lyte equipment for blood-factor testing.</li>
-                      <li>Examined stool samples and identified common parasites.</li>
-                      <li>Analysed urine parameters, including pH, ketones, protein, and white and red blood cells, to assess possible urinary infections.</li>
-                      <li>Investigated the possible presence of addictive substances in urine samples.</li>
-                    </ul>
-                  </div>
-                  <div class="text-end muted">2022</div>
-                </div>
-              </div>
-            </div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Master's Thesis Student — VIB-VUB Center for Structural Biology</h3><span class="muted">2026 – 2027</span></div>
+              <p class="mb-0">Research project focused on the expression and purification of a membrane protein to investigate the mechanism and regulation of an apoptotic scramblase.</p>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Research Intern — Bio2Byte</h3><span class="muted">2024</span></div>
+              <p class="mb-0">Computational analysis at sequence and structural levels, and biophysical characterisation of protein structures for bioengineering applications using PyMOL and ChimeraX.</p>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Laboratory Intern — Imam Khomeini Hospital</h3><span class="muted">2022</span></div>
+              <p class="mb-2 muted">Clinical Biochemistry, Urine Analysis, Parasitology & Toxicology Laboratory</p>
+              <ul class="mb-0">
+                <li>Operated Auto Analyzer and Easy Lyte equipment for blood-factor testing.</li>
+                <li>Examined stool samples for blood and common parasites.</li>
+                <li>Analysed urine factors including pH, ketones, protein, and white and red blood cells to assess possible urinary infections.</li>
+                <li>Performed urine screening for the possible presence of addictive substances.</li>
+              </ul>
+            </div></div>
           </div>
         </div>
       </section>
 
+      <!-- Teaching -->
+<!-- Skills & Tests -->
+<!-- Skills -->
       <section id="skills" class="scroll-mt reveal" data-delay="2">
         <div class="container-fluid">
-          <h2 class="section-title">Technical Skills</h2>
+          <h2 class="section-title">Skills</h2>
           <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <h3 class="h6 text-uppercase">Protein Purification & Analytical Techniques</h3>
-                <div class="grid gridCols-3">
-                  <span class="chip">Protein Purification</span>
-                  <span class="chip">Size Exclusion Chromatography (SEC)</span>
-                  <span class="chip">HPLC</span>
-                  <span class="chip">Western Blotting</span>
-                  <span class="chip">SDS-PAGE</span>
-                  <span class="chip">Spectrophotometry</span>
-                  <span class="chip">NanoDrop</span>
-                  <span class="chip">Negative Staining</span>
-                </div>
-                <hr class="my-4" />
-                <h3 class="h6 text-uppercase">Molecular Biology & Cell Techniques</h3>
-                <div class="grid gridCols-3">
-                  <span class="chip">Gene Cloning</span>
-                  <span class="chip">Mammalian Cell Culture</span>
-                  <span class="chip">Bacterial Cell Culture</span>
-                  <span class="chip">Protein Expression</span>
-                  <span class="chip">Bacterial Transformation</span>
-                  <span class="chip">PCR</span>
-                  <span class="chip">Agarose Gel Electrophoresis</span>
-                  <span class="chip">Miniprep</span>
-                  <span class="chip">Maxiprep</span>
-                </div>
-                <hr class="my-4" />
-                <h3 class="h6 text-uppercase">Microbiology & Laboratory Methods</h3>
-                <div class="grid gridCols-3">
-                  <span class="chip">Diagnostic Microbial Culture</span>
-                  <span class="chip">Gram Staining</span>
-                  <span class="chip">Microscopy</span>
-                  <span class="chip">Laboratory Safety</span>
-                </div>
-                <hr class="my-4" />
-                <h3 class="h6 text-uppercase">Software</h3>
-                <div class="grid gridCols-3">
-                  <span class="chip">PyMOL</span>
-                  <span class="chip">ChimeraX</span>
-                  <span class="chip">SnapGene</span>
-                  <span class="chip">IBM SPSS</span>
-                  <span class="chip">Microsoft Excel</span>
-                  <span class="chip">Microsoft PowerPoint</span>
-                  <span class="chip">Microsoft Word</span>
-                </div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <h3 class="h5">Laboratory Skills</h3>
+              <div class="grid gridCols-3">
+                <span class="chip">Protein purification</span><span class="chip">Size exclusion chromatography (SEC)</span><span class="chip">HPLC</span><span class="chip">Western blotting</span><span class="chip">SDS-PAGE</span><span class="chip">Gene cloning</span><span class="chip">Spectrophotometry</span><span class="chip">Mammalian cell culture</span><span class="chip">Agarose gel electrophoresis</span><span class="chip">PCR</span><span class="chip">Miniprep & Maxiprep</span><span class="chip">Bacterial cell culture</span><span class="chip">Protein expression</span><span class="chip">Bacterial transformation</span><span class="chip">Sonication</span><span class="chip">Negative staining</span><span class="chip">Gram staining</span><span class="chip">Diagnostic microbial culture</span><span class="chip">Microscopy</span><span class="chip">NanoDrop</span><span class="chip">Laboratory safety</span>
               </div>
-            </div>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <h3 class="h5">Software & Tools</h3>
+              <div class="grid gridCols-3"><span class="chip">PyMOL</span><span class="chip">ChimeraX</span><span class="chip">SnapGene</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Word</span><span class="chip">IBM SPSS</span></div>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <h3 class="h5">Professional Skills</h3>
+              <div class="grid gridCols-3"><span class="chip">Scientific presentation</span><span class="chip">Literature and search skills</span><span class="chip">Project planning and management</span><span class="chip">Team leadership</span><span class="chip">Communication</span><span class="chip">Network building</span><span class="chip">Proactivity</span><span class="chip">Non-violent communication (NVC)</span></div>
+            </div></div>
           </div>
         </div>
       </section>
 
-      <section id="courses" class="scroll-mt reveal">
+      <!-- Certificates -->
+<!-- Courses & Training -->
+      <section id="certificates" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Courses & Training</h2>
           <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <h3 class="h5 mb-1">FELASA B · Laboratory Animal Science</h3>
-                  <span class="muted">KU Leuven · 2026</span>
-                </div>
-                <p class="mb-0">Training covered legislation, housing, transport, feeding, safe working practices, ethics, behaviour and wellbeing, hygiene, pathology, euthanasia, analgesia, anaesthesia, anatomy and physiology, transgenesis, and experimental techniques.</p>
-              </div>
-            </div>
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <h3 class="h5 mb-1">Basic to Advanced Bioinformatics</h3>
-                  <span class="muted">2024</span>
-                </div>
-                <p class="mb-0">Training included NCBI, PDB, UniProt and ExPASy; SNP genotyping; primer design and evaluation; BLAST analysis; gene-expression networks and locations; gene, protein and pathway ontology; and protein–protein network analysis.</p>
-              </div>
-            </div>
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="d-flex justify-content-between flex-wrap gap-2">
-                  <h3 class="h5 mb-1">R Programming Language Basics</h3>
-                  <span class="muted">2021</span>
-                </div>
-                <p class="mb-0">Basics of programming in R using the <span class="kbd">tidyverse</span> packages.</p>
-              </div>
-            </div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">FELASA B — KU Leuven</h3><span class="muted">2026</span></div>
+              <p class="mb-0">Laboratory Animal Science: legislation, housing, transport, feeding, safe working practices, ethics, behaviour and wellbeing, hygiene, pathology, euthanasia, analgesia, anaesthesia, anatomy and physiology, transgenesis, and experimental techniques.</p>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Basic to Advanced Bioinformatics</h3><span class="muted">2024</span></div>
+              <p class="mb-2">Training in biological databases and computational analysis, including:</p>
+              <ul class="mb-0"><li>NCBI, PDB, UniProt, and ExPASy platforms.</li><li>SNP genotyping and SNP information retrieval.</li><li>Primer design and evaluation.</li><li>BLAST result analysis.</li><li>Gene expression networks and gene expression locations.</li><li>Gene, protein, and pathway ontology analysis.</li><li>Protein–protein network visualisation and analysis.</li></ul>
+            </div></div>
+            <div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+              <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">R Programming Language Basics</h3><span class="muted">2021</span></div>
+              <p class="mb-0">Introduction to the R programming language using the Tidyverse packages.</p>
+            </div></div>
           </div>
         </div>
       </section>
 
+      <!-- Leadership -->
+<!-- Leadership & Scientific Writing -->
       <section id="leadership" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Leadership & Scientific Writing</h2>
-          <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <h3 class="h5 mb-1">Head of Research Committee</h3>
-                <p class="mb-2 muted">Neurosciences and Cognitive Sciences Scholarly Association · Alzahra University · 2021–2022</p>
-                <ul class="mb-4">
-                  <li>Managed committee activities, including event promotion and communications.</li>
-                  <li>Collaborated with fellow members on the association's activities and community impact.</li>
-                  <li>Organised workshops, seminars, and networking events.</li>
-                </ul>
-                <hr class="my-3" />
-                <h3 class="h5 mb-1">Journalist & Editorial Board Member</h3>
-                <p class="mb-2 muted">DNA and BtavanCell scholarly/scientific magazines · Alzahra University · 2021</p>
-                <p class="mb-0">Wrote and translated articles about biotechnology, stem cells, and regenerative medicine.</p>
-              </div>
-            </div>
-          </div>
+          <div class="row g-3"><div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+            <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Head of Research Committee — Neurosciences and Cognitive Sciences Scholarly Association, Alzahra University</h3><span class="muted">2021 – 2022</span></div>
+            <ul class="mb-3"><li>Managed committee activities, including event promotion and communications.</li><li>Collaborated with fellow members to strengthen the student association's impact.</li><li>Organised workshops, seminars, and networking events to promote knowledge sharing and professional development.</li></ul>
+            <div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="h5 mb-1">Journalist & Editorial Board Member — DNA and BtavanCell Scientific Magazines, Alzahra University</h3><span class="muted">2021</span></div>
+            <p class="mb-0">Wrote and translated articles about biotechnology, stem cells, and regenerative medicine.</p>
+          </div></div></div>
         </div>
       </section>
 
+      <!-- Interests -->
+<!-- Languages -->
       <section id="languages" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Languages</h2>
-          <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <div class="grid gridCols-3">
-                  <span class="chip">Persian — Native</span>
-                  <span class="chip">English — IELTS 6.5</span>
-                  <span class="chip">Dutch — A2</span>
-                  <span class="chip">French — A1</span>
-                  <span class="chip">German — A2</span>
-                  <span class="chip">Arabic — Elementary</span>
-                </div>
-                <p class="muted small mt-3 mb-0">IELTS Academic (2023): Overall 6.5 · Listening 7.5 · Reading 6.5 · Speaking 6.5 · Writing 6.0. Dutch: CVO Semper (2026).</p>
-              </div>
+          <div class="card p-4 col-12 col-xl-10 hover-rise">
+            <div class="grid gridCols-3">
+              <span class="chip">Persian — Native</span><span class="chip">English — IELTS 6.5</span><span class="chip">Dutch — A2</span><span class="chip">French — A1</span><span class="chip">German — A2</span><span class="chip">Arabic — Elementary</span>
             </div>
+            <p class="muted mt-3 mb-0">IELTS (2023): Overall 6.5 · Listening 7.5 · Reading 6.5 · Speaking 6.5 · Writing 6.0</p>
           </div>
         </div>
       </section>
 
+      <!-- Contact / Recommenders -->
+<!-- Contact -->
       <section id="contact" class="scroll-mt reveal">
         <div class="container-fluid">
           <h2 class="section-title">Contact</h2>
-          <div class="row g-3">
-            <div class="col-12 col-xl-10">
-              <div class="card p-4 hover-rise">
-                <p class="mb-2"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i><a href="mailto:sabaa.homayounnezhad@vub.be">sabaa.homayounnezhad@vub.be</a></p>
-                <p class="mb-0"><i class="fab fa-linkedin-in me-2" aria-hidden="true"></i><a href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></p>
-              </div>
-            </div>
-          </div>
+          <div class="row g-3"><div class="col-12 col-xl-10"><div class="card p-4 hover-rise">
+            <p class="mb-2"><i class="fa-solid fa-envelope me-2"></i>Email: <a href="mailto:sabaa.homayounnezhad@vub.be">sabaa.homayounnezhad@vub.be</a></p>
+            <p class="mb-2"><i class="fa-solid fa-phone me-2"></i>Phone: <a href="tel:+32470316764">+32 470 31 67 64</a></p>
+            <p class="mb-0"><i class="fab fa-linkedin me-2"></i>LinkedIn: <a href="https://www.linkedin.com/in/sabaa-homayounnezhad-0a2514205/" target="_blank" rel="noopener">SeyedeSaba Homayounnezhad</a></p>
+          </div></div></div>
         </div>
       </section>
 
@@ -372,10 +528,122 @@
         <div class="container-fluid">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 col-12 col-xl-10">
             <small class="muted">© <span id="year"></span> SeyedeSaba Homayounnezhad</small>
-            <a href="#content" class="btn btn-sm btn-outline-light hover-rise"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+            <a href="#content" class="btn btn-sm btn-outline-light hover-rise"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
           </div>
         </div>
       </footer>
     </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <script>
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Activate scrollspy in JS
+      const dataSpyList = [].slice.call(document.querySelectorAll('[data-bs-spy="scroll"]'))
+      dataSpyList.forEach(function (dataSpyEl) {
+        bootstrap.ScrollSpy.getInstance(dataSpyEl) || new bootstrap.ScrollSpy(dataSpyEl, { target: '#nav', offset: 80 })
+      })
+
+      // Reveal on scroll with stagger
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} })
+      }, {threshold: .15});
+      document.querySelectorAll('.reveal').forEach((el,i)=>{ el.setAttribute('data-delay', (i%3)+1); io.observe(el); });
+
+      // Scroll progress bar
+      const progress = document.getElementById('progress');
+      const onScroll = () => {
+        const h = document.documentElement;
+        const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+        progress.style.width = (scrolled * 100) + '%';
+      };
+      document.addEventListener('scroll', onScroll, {passive:true});
+
+      // === Responsive 2D Canvas Animation (constellation network) ===
+      (() => {
+        const canvas = document.getElementById('fx-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); // cap DPR for perf
+        let w, h, points, hueBase = 210;
+        let lastTimestamp = 0;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function resize() {
+          w = canvas.clientWidth = window.innerWidth;
+          h = canvas.clientHeight = window.innerHeight;
+          canvas.width = Math.floor(w * DPR);
+          canvas.height = Math.floor(h * DPR);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          // number of points proportional to area, clamped
+          const count = Math.max(40, Math.min(160, Math.floor((w * h) / 15000)));
+          points = new Array(count).fill(0).map(() => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: 1 + Math.random() * 1.5
+          }));
+        }
+
+        function step(ts) {
+          const dt = Math.min(32, ts - lastTimestamp || 16);
+          lastTimestamp = ts;
+
+          ctx.clearRect(0, 0, w, h);
+
+          hueBase = (hueBase + dt * 0.01) % 360; // slow hue drift
+          const lineDist = Math.max(60, Math.min(140, Math.sqrt(w * h) / 10));
+
+          // move and draw points
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            // bounce softly off edges
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+
+            // draw node
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `hsla(${(hueBase + p.x * 0.02 + p.y * 0.02) % 360}, 80%, 65%, 0.6)`;
+            ctx.fill();
+          }
+
+          // draw connections
+          for (let i = 0; i < points.length; i++) {
+            for (let j = i + 1; j < points.length; j++) {
+              const dx = points[i].x - points[j].x;
+              const dy = points[i].y - points[j].y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < lineDist * lineDist) {
+                const alpha = 1 - (Math.sqrt(d2) / lineDist);
+                ctx.strokeStyle = `hsla(${(hueBase + (points[i].x + points[j].x) * 0.02) % 360}, 90%, 60%, ${alpha * 0.35})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(points[i].x, points[i].y);
+                ctx.lineTo(points[j].x, points[j].y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          if (!reduceMotion) requestAnimationFrame(step);
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        resize();
+        if (!reduceMotion) requestAnimationFrame(step);
+        else {
+          // draw one static frame for reduced motion users
+          step(16);
+        }
+      })();
+    </script>
   </body>
 </html>
