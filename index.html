@@ -572,6 +572,43 @@
       // Year
       document.getElementById('year').textContent = new Date().getFullYear();
 
+      // Reliable mobile navigation: explicitly toggle the offcanvas and
+      // navigate only after it has closed (avoids mobile Safari hash issues).
+      (() => {
+        const menu = document.getElementById('mobileNav');
+        const menuButton = document.querySelector('[data-bs-target="#mobileNav"]');
+        if (!menu || !menuButton || !window.bootstrap?.Offcanvas) return;
+
+        const mobileMenu = bootstrap.Offcanvas.getOrCreateInstance(menu);
+        menuButton.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          mobileMenu.toggle();
+        }, true);
+
+        menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const targetId = link.getAttribute('href');
+            const target = targetId && document.querySelector(targetId);
+            if (!target) return;
+            event.preventDefault();
+            const destination = targetId;
+            const navigate = () => {
+              if (window.location.hash !== destination) {
+                history.pushState(null, '', destination);
+              }
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            if (menu.classList.contains('show')) {
+              menu.addEventListener('hidden.bs.offcanvas', navigate, { once: true });
+              mobileMenu.hide();
+            } else {
+              navigate();
+            }
+          });
+        });
+      })();
+
       // Activate scrollspy in JS
       const dataSpyList = [].slice.call(document.querySelectorAll('[data-bs-spy="scroll"]'))
       dataSpyList.forEach(function (dataSpyEl) {
