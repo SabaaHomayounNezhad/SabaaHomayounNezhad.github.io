@@ -28,35 +28,35 @@
 
     <style>
       :root{
-        --bg: #0b0d13;
-        --bg-2: #0d1220;
-        --fg: #f7f9ff;
-        --muted: #d2d7ea; /* brighter for dark mode */
-        --primary: #74c0fc;
-        --accent: #ffd43b;
-        --link: #b4c2ff;
-        --chip: #1b2336;
-        --card: #0f1421;
-        --shadow: 0 12px 34px rgba(0,0,0,.28);
-        --border: rgba(255,255,255,.12);
-        /* vibrant helpers */
-        --grad-2: linear-gradient(135deg,#a78bfa,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185);
-        --aurora-1: radial-gradient(40vmax 30vmax at 10% 10%, rgba(96,165,250,.20), transparent 60%);
-        --aurora-2: radial-gradient(50vmax 40vmax at 90% 15%, rgba(34,211,238,.18), transparent 65%);
-        --aurora-3: radial-gradient(30vmax 30vmax at 40% 80%, rgba(251,113,133,.16), transparent 70%);
+        --bg: #071713;
+        --bg-2: #0b211b;
+        --fg: #eef7f1;
+        --muted: #b5c9bd;
+        --primary: #79b99a;
+        --accent: #d6b879;
+        --link: #a9d8bd;
+        --chip: #17352b;
+        --card: #0d241d;
+        --shadow: 0 12px 34px rgba(0,0,0,.26);
+        --border: rgba(180,220,194,.16);
+        /* botanical / molecular helpers */
+        --grad-2: linear-gradient(135deg,#477d63,#6fae91,#b3c99a,#d6b879);
+        --aurora-1: radial-gradient(40vmax 30vmax at 10% 10%, rgba(83,151,111,.19), transparent 60%);
+        --aurora-2: radial-gradient(50vmax 40vmax at 90% 15%, rgba(65,132,112,.16), transparent 65%);
+        --aurora-3: radial-gradient(30vmax 30vmax at 40% 80%, rgba(183,194,137,.12), transparent 70%);
       }
       @media (prefers-color-scheme: light){
         :root{
-          --bg: #f6f8fc;
-          --bg-2: #ffffff;
-          --fg: #0b1220;
-          --muted: #525f78;
-          --primary: #1c7ed6;
-          --accent: #f59f00;
-          --link: #364fc7;
-          --chip: #eef2ff;
+          --bg: #f3f7f1;
+          --bg-2: #fbfdf9;
+          --fg: #183329;
+          --muted: #587064;
+          --primary: #397b5d;
+          --accent: #a77c3f;
+          --link: #28694d;
+          --chip: #e7f0e8;
           --card: #ffffff;
-          --border: rgba(0,0,0,.12);
+          --border: rgba(37,89,62,.16);
         }
       }
 
@@ -67,10 +67,10 @@
         100% {background-position: 0% 0%, 100% 0%, 0 0}
       }
 
-      /* Color-only cycling via hue rotation */
-      @keyframes hueCycle {
-        0% { filter: hue-rotate(0deg) }
-        100% { filter: hue-rotate(360deg) }
+      /* Gentle organic pulse inspired by cellular activity */
+      @keyframes bioPulse {
+        0%, 100% { opacity: .20; filter: blur(15px); }
+        50% { opacity: .34; filter: blur(21px); }
       }
 
       /* Subtle vertical wave (no rotation) */
@@ -102,9 +102,22 @@
         content:""; position:fixed; inset:-10vmax; pointer-events:none; z-index:-2;
         background: var(--grad-2);
         opacity:.08; mix-blend-mode: screen; filter: blur(40px) saturate(120%);
-        animation: auroraShift 24s ease-in-out infinite, hueCycle 28s linear infinite;
+        animation: auroraShift 24s ease-in-out infinite, bioPulse 12s ease-in-out infinite;
       }
-      body::after{ animation-duration: 32s, 36s; animation-direction: normal, reverse; opacity:.07; }
+      body::after{ animation-duration: 32s, 17s; animation-direction: normal, alternate; opacity:.07; }
+
+
+      /* Subtle cellular / molecular atmosphere */
+      body::before{
+        background-image:
+          radial-gradient(circle at 18% 28%, rgba(177,205,151,.22) 0 2px, transparent 3px),
+          radial-gradient(circle at 82% 72%, rgba(111,174,145,.20) 0 2px, transparent 3px),
+          var(--grad-2);
+        background-size: 180px 180px, 220px 220px, auto;
+      }
+      @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important;}
+      }
 
       /* === Responsive 2D Canvas Animation (behind content) === */
       #fx-canvas{
@@ -129,24 +142,23 @@
       /* Colored aura ring behind avatar (fixed ring, colors rotate) */
       .brand::before{
         content:""; position:absolute; left:50%; top:56px; width:160px; height:160px; transform:translateX(-50%);
-        background: conic-gradient(from 0deg, #60a5fa, #22d3ee, #34d399, #fbbf24, #fb7185, #a78bfa, #60a5fa);
-        border-radius:50%; filter: blur(16px) saturate(120%); opacity:.28; 
-        animation: hueCycle 16s linear infinite;
+        background: conic-gradient(from 0deg, #4f8d6b, #9bbd91, #d6b879, #6fae91, #4f8d6b);
+        border-radius:50%; filter: blur(16px) saturate(90%); opacity:.24;
+        animation: bioPulse 9s ease-in-out infinite;
       }
 
       .brand img{width:128px; height:128px; object-fit:cover; border-radius:50%; box-shadow:0 10px 20px rgba(0,0,0,.35); position: relative; z-index:1}
       .brand h1{font-family:"DM Serif Display",serif; font-weight:800; font-size:1.8rem; margin:1rem 0 .25rem; line-height:1.1}
       /* Gradient name highlight (color cycle only) */
       .brand h1 span{ 
-        background:linear-gradient(90deg,#a78bfa,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185,#a78bfa); 
+        background:linear-gradient(90deg,#9bc7a8,#d6c18d,#79b99a);
         background-size:200% 100%;
-        -webkit-background-clip:text; background-clip:text; color:transparent; 
-        animation: hueCycle 14s linear infinite;
+        -webkit-background-clip:text; background-clip:text; color:transparent;
       }
 
       .brand .subtitle{color:var(--muted)}
       .nav-link{color:var(--muted); position:relative; transition:color .25s ease}
-      .nav-link::after{content:""; position:absolute; left:0; right:100%; bottom:-4px; height:2px; background:linear-gradient(90deg,#60a5fa,#22d3ee,#34d399,#fbbf24,#fb7185); transition: right .35s ease}
+      .nav-link::after{content:""; position:absolute; left:0; right:100%; bottom:-4px; height:2px; background:linear-gradient(90deg,#6fae91,#b3c99a,#d6b879); transition: right .35s ease}
       .nav-link:hover, .nav-link.active{color:var(--fg)}
       .nav-link:hover::after, .nav-link.active::after{ right:0 }
 
@@ -159,12 +171,12 @@
       .card{background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); border-radius:.85rem; position:relative}
       .card::before{
         content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; 
-        background: conic-gradient(from 0deg, #60a5fa, #22d3ee, #34d399, #fbbf24, #fb7185, #a78bfa, #60a5fa);
+        background: conic-gradient(from 0deg, #4f8d6b, #9bbd91, #d6b879, #6fae91, #4f8d6b);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
                 mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor; mask-composite: exclude; 
         filter: saturate(120%);
-        animation: hueCycle 18s linear infinite;
+        animation: bioPulse 10s ease-in-out infinite;
         pointer-events: none;
       }
 
@@ -184,9 +196,9 @@
       .timeline div {border-left: none;padding-left: 0.25rem;}
 
       .social a{display:inline-flex; align-items:center; justify-content:center; width:40px;height:40px;border-radius:999px; background:var(--chip); margin-right:.5rem; color:var(--fg); transition: transform .25s ease, box-shadow .25s ease, background .25s ease}
-      .social a:hover{ transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 22px rgba(0,0,0,.35); background: linear-gradient(135deg, rgba(96,165,250,.25), rgba(251,113,133,.25)); }
+      .social a:hover{ transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 22px rgba(0,0,0,.35); background: linear-gradient(135deg, rgba(79,141,107,.28), rgba(214,184,121,.22)); }
 
-      .btn-primary{--bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary); --bs-btn-hover-bg:#4dabf7; --bs-btn-hover-border-color:#4dabf7; color:#06121f; position:relative; overflow:hidden}
+      .btn-primary{--bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary); --bs-btn-hover-bg:#659d7d; --bs-btn-hover-border-color:#659d7d; color:#06121f; position:relative; overflow:hidden}
       .btn-primary::after{ content:""; position:absolute; inset:0; background: linear-gradient(120deg, transparent, rgba(255,255,255,.25), transparent); transform: translateX(-120%); transition: transform .6s ease; }
       .btn-primary:hover::after{ transform: translateX(120%); }
 
@@ -248,7 +260,7 @@
       .hover-rise{transition:transform .28s ease, box-shadow .28s ease}
       .hover-rise:hover{transform:translateY(-6px) scale(1.01); box-shadow:0 18px 44px rgba(0,0,0,.38)}
       .glow-border{position:relative}
-      .glow-border:before{content:""; position:absolute; inset:-1px; background:linear-gradient(120deg, rgba(116,192,252,.6), rgba(165,180,252,.5), transparent 70%); filter:blur(8px); z-index:-1; border-radius:.85rem; pointer-events:none}
+      .glow-border:before{content:""; position:absolute; inset:-1px; background:linear-gradient(120deg, rgba(111,174,145,.48), rgba(214,184,121,.32), transparent 70%); filter:blur(8px); z-index:-1; border-radius:.85rem; pointer-events:none}
 
       /* Scroll progress bar */
       #progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--primary),var(--accent)); z-index:2000}
@@ -641,7 +653,7 @@
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); // cap DPR for perf
-        let w, h, points, hueBase = 210;
+        let w, h, points;
         let lastTimestamp = 0;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -668,7 +680,6 @@
 
           ctx.clearRect(0, 0, w, h);
 
-          hueBase = (hueBase + dt * 0.01) % 360; // slow hue drift
           const lineDist = Math.max(60, Math.min(140, Math.sqrt(w * h) / 10));
 
           // move and draw points
@@ -684,7 +695,7 @@
             // draw node
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `hsla(${(hueBase + p.x * 0.02 + p.y * 0.02) % 360}, 80%, 65%, 0.6)`;
+            ctx.fillStyle = `rgba(145, 195, 158, ${0.38 + 0.18 * Math.sin((ts * 0.001) + i)})`;
             ctx.fill();
           }
 
@@ -696,7 +707,7 @@
               const d2 = dx * dx + dy * dy;
               if (d2 < lineDist * lineDist) {
                 const alpha = 1 - (Math.sqrt(d2) / lineDist);
-                ctx.strokeStyle = `hsla(${(hueBase + (points[i].x + points[j].x) * 0.02) % 360}, 90%, 60%, ${alpha * 0.35})`;
+                ctx.strokeStyle = `rgba(120, 177, 139, ${alpha * 0.27})`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(points[i].x, points[i].y);
