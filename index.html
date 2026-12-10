@@ -347,18 +347,18 @@
       <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
         <div class="offcanvas-header">
           <h5 class="offcanvas-title" id="mobileNavLabel">Navigate</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <button type="button" class="btn-close" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
           <div class="list-group">
-            <a class="list-group-item list-group-item-action" href="#about" data-bs-dismiss="offcanvas">About</a>
-            <a class="list-group-item list-group-item-action" href="#research" data-bs-dismiss="offcanvas">Research</a>
-            <a class="list-group-item list-group-item-action" href="#education" data-bs-dismiss="offcanvas">Education</a>
-            <a class="list-group-item list-group-item-action" href="#experience" data-bs-dismiss="offcanvas">Experience</a>
-            <a class="list-group-item list-group-item-action" href="#skills" data-bs-dismiss="offcanvas">Skills</a>
-            <a class="list-group-item list-group-item-action" href="#certificates" data-bs-dismiss="offcanvas">Courses</a>
-            <a class="list-group-item list-group-item-action" href="#leadership" data-bs-dismiss="offcanvas">Leadership & Writing</a>
-            <a class="list-group-item list-group-item-action" href="#languages" data-bs-dismiss="offcanvas">Languages</a>
+            <a class="list-group-item list-group-item-action" href="#about">About</a>
+            <a class="list-group-item list-group-item-action" href="#research">Research</a>
+            <a class="list-group-item list-group-item-action" href="#education">Education</a>
+            <a class="list-group-item list-group-item-action" href="#experience">Experience</a>
+            <a class="list-group-item list-group-item-action" href="#skills">Skills</a>
+            <a class="list-group-item list-group-item-action" href="#certificates">Courses</a>
+            <a class="list-group-item list-group-item-action" href="#leadership">Leadership & Writing</a>
+            <a class="list-group-item list-group-item-action" href="#languages">Languages</a>
           </div>
         </div>
       </div>
@@ -579,9 +579,40 @@
       // Year
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Mobile navigation uses Bootstrap's native Offcanvas data API.
-      // Keep #mobileNav outside the sticky header to avoid iOS Safari
-      // stacking-context issues that can make the panel close immediately.
+      // Mobile navigation: close the panel first, then scroll to the chosen
+      // section with an offset for the sticky mobile header. This avoids
+      // Safari/Bootstrap anchor timing issues and ensures the right section
+      // is visible after the offcanvas transition finishes.
+      (() => {
+        const mobileNav = document.getElementById('mobileNav');
+        if (!mobileNav || !window.bootstrap) return;
+        let pendingTarget = null;
+        const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(mobileNav);
+
+        mobileNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const hash = link.getAttribute('href');
+            const target = hash && document.querySelector(hash);
+            if (!target) return;
+            event.preventDefault();
+            pendingTarget = { target, hash };
+            offcanvas.hide();
+          });
+        });
+
+        mobileNav.addEventListener('hidden.bs.offcanvas', () => {
+          if (!pendingTarget) return;
+          const { target, hash } = pendingTarget;
+          pendingTarget = null;
+          if (window.location.hash !== hash) history.pushState(null, '', hash);
+          requestAnimationFrame(() => {
+            const header = document.querySelector('header.sticky-top');
+            const offset = header ? header.getBoundingClientRect().height : 0;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          });
+        });
+      })();
 
       // Activate scrollspy in JS
       const dataSpyList = [].slice.call(document.querySelectorAll('[data-bs-spy="scroll"]'))
