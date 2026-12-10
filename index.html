@@ -260,6 +260,11 @@
       .offcanvas, .offcanvas *{color:var(--fg)}
       .offcanvas{background:var(--card)}
 
+      @media (max-width: 767.98px){
+        #mobileNav{z-index:1060;}
+        .offcanvas-backdrop{z-index:1050;}
+      }
+
       /* Headings contrast on dark cards */
       .card h1, .card h2, .card h3, .card h4, .card h5, .card h6,
       h1.card-title, h2.card-title, h3.card-title, h4.card-title, h5.card-title, h6.card-title,
@@ -336,6 +341,9 @@
         </div>
         <button class="btn btn-sm btn-primary" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
       </div>
+
+    </header>
+
       <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
         <div class="offcanvas-header">
           <h5 class="offcanvas-title" id="mobileNavLabel">Navigate</h5>
@@ -354,7 +362,6 @@
           </div>
         </div>
       </div>
-    </header>
 
     <main id="content">
       <!-- About -->
@@ -572,42 +579,9 @@
       // Year
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Reliable mobile navigation: explicitly toggle the offcanvas and
-      // navigate only after it has closed (avoids mobile Safari hash issues).
-      (() => {
-        const menu = document.getElementById('mobileNav');
-        const menuButton = document.querySelector('[data-bs-target="#mobileNav"]');
-        if (!menu || !menuButton || !window.bootstrap?.Offcanvas) return;
-
-        const mobileMenu = bootstrap.Offcanvas.getOrCreateInstance(menu);
-        menuButton.addEventListener('click', (event) => {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          mobileMenu.toggle();
-        }, true);
-
-        menu.querySelectorAll('a[href^="#"]').forEach((link) => {
-          link.addEventListener('click', (event) => {
-            const targetId = link.getAttribute('href');
-            const target = targetId && document.querySelector(targetId);
-            if (!target) return;
-            event.preventDefault();
-            const destination = targetId;
-            const navigate = () => {
-              if (window.location.hash !== destination) {
-                history.pushState(null, '', destination);
-              }
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            };
-            if (menu.classList.contains('show')) {
-              menu.addEventListener('hidden.bs.offcanvas', navigate, { once: true });
-              mobileMenu.hide();
-            } else {
-              navigate();
-            }
-          });
-        });
-      })();
+      // Mobile navigation uses Bootstrap's native Offcanvas data API.
+      // Keep #mobileNav outside the sticky header to avoid iOS Safari
+      // stacking-context issues that can make the panel close immediately.
 
       // Activate scrollspy in JS
       const dataSpyList = [].slice.call(document.querySelectorAll('[data-bs-spy="scroll"]'))
